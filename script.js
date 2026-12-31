@@ -616,6 +616,7 @@ function closeAny(ov) {
   else if (ov.id === 'letterOv') closeOverlay(ov, resetLetter);
   else closeOverlay(ov, () => { $('modalArt').innerHTML = ''; });
 }
+$('lastBtn').addEventListener('click', () => { openOverlay($('lastOv')); Sound.sparkle(); setTimeout(() => Sound.chime(), 600); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && overlayStack.length) closeAny(overlayStack[overlayStack.length - 1]);
 });
