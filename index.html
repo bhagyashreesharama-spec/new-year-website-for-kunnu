@@ -165,28 +165,39 @@
 
   <div class="vignette" aria-hidden="true"></div>
 
-  <!-- 🎬 Opening title card (tap anywhere to skip) -->
-  <div id="titleCard" class="title-card" role="button" tabindex="0" aria-label="Start the film">
-    <div class="tc-in">
-      <p class="tc-a">Bhagyashri presents</p>
-      <h1 class="tc-b">Our Little World</h1>
-      <p class="tc-c">a New Year story for Kunal ❤️</p>
-      <p class="tc-skip">tap to begin</p>
-    </div>
-  </div>
-
   <main>
     <!-- ================= 1. WELCOME ================= -->
-    <section id="welcome" class="screen active" aria-label="Welcome">
-      <div class="wrap welcome-inner">
-        <div class="final-card open-card glass" id="openCard">
-          <p class="fl">Somewhere in this big world, someone made a little world just for you.</p>
-          <p class="fl">And that someone is me. ❤️</p>
-          <p class="fl big-line"><span class="gold-text">Happy New Year, Kunal!</span></p>
-          <p class="fl sig">Forever with love,<br>Bhagyashri ❤️</p>
-          <p class="fl credit">A film by Bhagyashri ❤️ · Starring Kunal</p>
+    <section id="welcome" class="screen active" aria-label="Two stars">
+      <div class="ts" id="ts">
+        <p class="ts-line l1" id="tsL1">These two stars were never supposed to meet...</p>
+
+        <div class="ts-star bh" id="starB" aria-label="Bhagyashri's star">
+          <span class="halo" aria-hidden="true"></span>
+          <svg viewBox="-60 -60 120 120" aria-hidden="true"><polygon points="0,-48 14,-17 47,-15 21,6 30,38 0,20 -30,38 -21,6 -47,-15 -14,-17" fill="url(#tsPink)" stroke="url(#tsPink)" stroke-width="9" stroke-linejoin="round"/><circle cx="-9" cy="-14" r="5" fill="#fff" opacity=".85"/></svg>
+          <span class="lab">Bhagyashri</span>
         </div>
-        <button id="enterBtn" class="btn btn-glow" type="button">▶ Start Our Little Story</button>
+
+        <div class="ts-star ku" id="starK" tabindex="0" role="button" aria-label="Kunal's star. Drag it to Bhagyashri's star, or use the arrow keys.">
+          <span class="halo" aria-hidden="true"></span>
+          <span class="ring" aria-hidden="true"></span>
+          <svg viewBox="-60 -60 120 120" aria-hidden="true"><polygon points="0,-48 14,-17 47,-15 21,6 30,38 0,20 -30,38 -21,6 -47,-15 -14,-17" fill="url(#tsBlue)" stroke="url(#tsBlue)" stroke-width="9" stroke-linejoin="round"/><circle cx="-9" cy="-14" r="5" fill="#fff" opacity=".85"/></svg>
+          <span class="lab">Kunal</span>
+        </div>
+
+        <div class="ts-moon" id="tsMoon" aria-hidden="true">
+          <div class="moon-core">
+            <svg viewBox="0 0 100 90"><path d="M50 84 C10 52 0 30 14 14 C28 0 46 8 50 24 C54 8 72 0 86 14 C100 30 90 52 50 84Z" fill="url(#tsHeart)"/><path d="M27 22 q4 -8 13 -8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/></svg>
+          </div>
+        </div>
+
+        <p class="ts-line l2" id="tsL2">But tonight, they made their own little world.</p>
+        <p class="ts-hint" id="tsHint">Drag Kunal's star to Bhagyashri's star</p>
+
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+          <linearGradient id="tsPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c8"/><stop offset=".55" stop-color="#ffc2dc"/><stop offset="1" stop-color="#ff8fc0"/></linearGradient>
+          <linearGradient id="tsBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2fbff"/><stop offset=".55" stop-color="#b9d9ff"/><stop offset="1" stop-color="#9a8cff"/></linearGradient>
+          <linearGradient id="tsHeart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd1e6"/><stop offset="1" stop-color="#ff7aa8"/></linearGradient>
+        </defs></svg>
       </div>
     </section>
 

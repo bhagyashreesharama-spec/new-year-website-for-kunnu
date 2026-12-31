@@ -549,16 +549,86 @@ async function transition(toId, before) {
 /* =========================================================
    1. WELCOME → STORY
    ========================================================= */
-$('enterBtn').addEventListener('click', async e => {
-  Sound.ready();
-  if (!Sound.isStarted()) Sound.start();
-  Sound.chime();
-  const r = e.currentTarget.getBoundingClientRect();
-  sparkleBurst(r.left + r.width / 2, r.top + r.height / 2, 90);
-  heartBurst(r.left + r.width / 2, r.top, 14);
-  e.currentTarget.disabled = true;
-  await transition('story', () => { Hearts.start(1100); showStory(0); startStoryTimer(); });
-});
+const TS = (() => {
+  const stage = $('ts'), sb = $('starB'), sk = $('starK');
+  const HOME = { B: [.2, .6], K: [.8, .4] };
+  let W = 0, H = 0, Bn = [...HOME.B], Kn = [...HOME.K];
+  let dragging = false, done = false, grab = [0, 0], lastDust = 0, timers = [];
+  const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+  const place = (el, n) => { el.style.transform = 'translate(' + (n[0] * W).toFixed(1) + 'px,' + (n[1] * H).toFixed(1) + 'px)'; };
+  const pos = n => [n[0] * W, n[1] * H];
+  const size = () => Math.min(W, H);
+  function layout() {
+    const r = stage.getBoundingClientRect(); W = r.width; H = r.height;
+    place(sb, Bn); place(sk, Kn);
+  }
+  function near() {
+    const [bx, by] = pos(Bn), [kx, ky] = pos(Kn);
+    const d = Math.hypot(bx - kx, by - ky);
+    stage.style.setProperty('--near', Math.max(0, Math.min(1, 1 - d / (Math.hypot(W, H) * .42))).toFixed(3));
+    return d;
+  }
+  function dust(x, y) {
+    const now = performance.now(); if (now - lastDust < 45) return; lastDust = now;
+    const d = document.createElement('i'); d.className = 'ts-dust';
+    d.style.left = (x + (Math.random() - .5) * 26) + 'px'; d.style.top = (y + (Math.random() - .5) * 26) + 'px';
+    d.style.setProperty('--dx', ((Math.random() - .5) * 40).toFixed(0) + 'px'); d.style.setProperty('--dy', (10 + Math.random() * 30).toFixed(0) + 'px');
+    d.style.setProperty('--dc', Math.random() < .5 ? '#cfe4ff' : '#ffc6e0');
+    d.addEventListener('animationend', () => d.remove()); stage.appendChild(d);
+  }
+  function wake() {
+    Sound.ready(); if (!Sound.isStarted()) Sound.start();
+    stage.classList.add('dragged');
+  }
+  function moveTo(px, py) {
+    const m = parseFloat(getComputedStyle(stage).getPropertyValue('--S')) || 80;
+    const x = Math.max(m / 2, Math.min(W - m / 2, px)), y = Math.max(m / 2, Math.min(H - m / 2, py));
+    Kn = [x / W, y / H]; place(sk, Kn); dust(x, y);
+    if (near() < Math.max(62, size() * .11)) merge();
+  }
+  function merge() {
+    if (done) return; done = true; dragging = false; sk.classList.remove('drag');
+    stage.classList.add('fly'); stage.style.setProperty('--near', 1);
+    Bn = [.5, .5]; Kn = [.5, .5]; place(sb, Bn); place(sk, Kn);
+    later(() => {
+      const r = stage.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      stage.classList.add('merged');
+      Sound.chime(); sparkleBurst(cx, cy, 130); heartBurst(cx, cy, 26);
+      later(() => heartBurst(cx, cy, 14), 450);
+      later(() => stage.classList.add('say'), 900);
+      later(() => transition('story', () => { Hearts.start(1100); showStory(0); startStoryTimer(); }), 900 + 2000);
+    }, 980);
+  }
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    done = false; dragging = false; Bn = [...HOME.B]; Kn = [...HOME.K];
+    stage.classList.remove('fly', 'merged', 'say', 'dragged'); stage.style.setProperty('--near', 0);
+    sk.classList.remove('drag'); stage.querySelectorAll('.ts-dust').forEach(d => d.remove());
+    layout();
+  }
+  sk.addEventListener('pointerdown', e => {
+    if (done) return; e.preventDefault();
+    dragging = true; wake(); sk.classList.add('drag'); try { sk.setPointerCapture(e.pointerId); } catch (_) {}
+    const r = stage.getBoundingClientRect(), [kx, ky] = pos(Kn);
+    grab = [e.clientX - r.left - kx, e.clientY - r.top - ky];
+  });
+  sk.addEventListener('pointermove', e => {
+    if (!dragging || done) return; e.preventDefault();
+    const r = stage.getBoundingClientRect();
+    moveTo(e.clientX - r.left - grab[0], e.clientY - r.top - grab[1]);
+  });
+  const release = () => { dragging = false; sk.classList.remove('drag'); };
+  sk.addEventListener('pointerup', release); sk.addEventListener('pointercancel', release);
+  sk.addEventListener('keydown', e => {
+    if (done) return;
+    const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (k) { e.preventDefault(); wake(); const [x, y] = pos(Kn); moveTo(x + k[0] * 28, y + k[1] * 28); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wake(); merge(); }
+  });
+  window.addEventListener('resize', () => { if (!done) layout(); });
+  layout(); requestAnimationFrame(layout);
+  return { reset };
+})();
 
 /* =========================================================
    2. STORY (5 animated scenes)
@@ -840,7 +910,7 @@ $('replayBtn').addEventListener('click', () => {
     clearTimeout(storyTimer);
     opened.clear(); $$('.gift').forEach(g => g.classList.remove('opened')); $('giftCount').textContent = '0 / 6';
     resetCountdown(); wi = 0; si = 0;
-    $('enterBtn').disabled = false;
+    TS.reset();
     showStory(0);
   });
 });
@@ -848,15 +918,7 @@ $('replayBtn').addEventListener('click', () => {
 /* =========================================================
    🎬 TITLE CARD + CLICKABLE EXTRAS
    ========================================================= */
-const titleCard = $('titleCard');
-function endTitle() {
-  if (titleCard.classList.contains('out')) return;
-  titleCard.classList.add('out');
-  setTimeout(() => { titleCard.hidden = true; }, 1300);
-}
-titleCard.addEventListener('click', endTitle);
-titleCard.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') endTitle(); });
-setTimeout(endTitle, 7000);
+
 
 // tap the bedroom: little hearts pop out where you touch
 $$('.room-svg').forEach(r => r.addEventListener('click', e => { heartBurst(e.clientX, e.clientY, 10); sparkleBurst(e.clientX, e.clientY, 20); Sound.pop(); }));
