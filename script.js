@@ -18,12 +18,12 @@ const CONFIG = {
 const STORY = [
   'On a quiet winter night, a girl looked up at the moon… and thought of someone special.',
   'She picked up her guitar and played a soft melody, the kind that says what words cannot.',
-  'A little teddy appeared, holding a tiny heart, to say what shy hearts sometimes can\'t.',
+  'A little planet drifted by, holding a tiny heart, to say what shy hearts sometimes can\'t.',
   'Then a wrapped gift began to glow, full of wishes made just for you.',
   'And on a wooden table, a pink diary and a handwritten letter waited… for Kunal.'
 ];
 
-const CHAPTERS = ['Chapter 1 · The Moon', 'Chapter 2 · The Melody', 'Chapter 3 · The Little Bear', 'Chapter 4 · The Gift', 'Chapter 5 · The Letter'];
+const CHAPTERS = ['Chapter 1 · The Moon', 'Chapter 2 · The Melody', 'Chapter 3 · The Little Planet', 'Chapter 4 · The Gift', 'Chapter 5 · The Letter'];
 
 const WISHES = [
   'May your dreams become reality.',
@@ -37,12 +37,12 @@ const WISHES = [
 
 /* Gift popups: art = symbol id in index.html, vb = its viewBox */
 const GIFTS = {
-  teddy:  { title: 'A Cute Teddy Bear', art: 'teddy', vb: '0 0 160 180', sfx: 'pop',
-            text: 'A little teddy to remind you that you are loved.' },
+  planet: { title: 'A Little Planet', art: 'planet', vb: '0 0 160 180', sfx: 'pop',
+            text: 'A tiny planet that orbits only you, to remind you that you are loved across every galaxy. 🪐' },
   guitar: { title: 'A Little Guitar', art: 'guitar', vb: '0 0 120 280', sfx: 'strum',
             text: 'If my feelings were a song, they would sound like this: soft, warm and a little shy. Every note is a quiet way of saying you matter to me. 🎶' },
-  jewel:  { title: 'A Bracelet & A Necklace', art: 'jewel', vb: '0 0 220 180', sfx: 'sparkle',
-            text: 'K and B, side by side, two little beads that look like they belong together. And a tiny heart to keep close, so you always remember someone is thinking of you. 💕' },
+  starjar: { title: 'A Jar of Stars', art: 'starjar', vb: '0 0 220 180', sfx: 'sparkle',
+            text: 'I caught a few stars for you, one for K and one for B, and a tiny heart to keep them company. Open it whenever you need a little light, and remember someone is thinking of you. ✨' },
   surprise: { title: 'A Surprise Gift Box', special: true,
             text: 'May this New Year bring you everything your heart quietly wishes for, and may I be there to cheer for every single one of them. ✨' }
 };
@@ -881,7 +881,7 @@ function buildCasts() {
 buildCasts();
 // tap the couple on the opening, rooftop and final scenes
 $$('.cast-sides .actor, .cast-roof .actor').forEach(h => h.addEventListener('click', e => { heartBurst(e.clientX, e.clientY, 14); sparkleBurst(e.clientX, e.clientY, 30); Sound.sparkle(); }));
-// tap the couple / teddy on the rooftop and final scene
+// tap the planet on the rooftop and final scene
 $$('.scene-bottom .sway').forEach(g => g.addEventListener('click', e => { heartBurst(e.clientX, e.clientY, 14); sparkleBurst(e.clientX, e.clientY, 30); Sound.sparkle(); }));
 
 /* =========================================================

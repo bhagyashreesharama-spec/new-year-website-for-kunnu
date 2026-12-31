@@ -517,3 +517,44 @@ canvas { position: fixed; inset: 0; pointer-events: none; }
   #welcome { padding-bottom: min(31vh, 270px); }
   #welcome .cast-sides { --H: min(27vh, 240px); }
 }
+
+/* =========================================================
+   🌌 UNIVERSE STYLE (nebula, far planets, shooting stars)
+   ========================================================= */
+.bg-dusk {
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(150, 90, 255, .42), transparent 46%),
+    radial-gradient(ellipse at 86% 78%, rgba(255, 110, 190, .34), transparent 50%),
+    radial-gradient(ellipse at 60% 40%, rgba(60, 120, 255, .18), transparent 48%),
+    linear-gradient(180deg, #07041f 0%, #150a4a 45%, #2b1470 78%, #52247f 100%);
+}
+.bg-night {
+  background:
+    radial-gradient(ellipse at 22% 18%, rgba(140, 90, 255, .35), transparent 46%),
+    radial-gradient(ellipse at 80% 70%, rgba(255, 120, 190, .3), transparent 50%),
+    radial-gradient(ellipse at 50% 108%, rgba(255, 158, 196, .3), transparent 55%),
+    linear-gradient(180deg, #02020d 0%, #080a36 45%, #181566 80%, #3d2480 100%);
+}
+.nebula { position: fixed; inset: -10%; z-index: 0; pointer-events: none; opacity: .75; mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 30% 35%, rgba(255, 120, 220, .22), transparent 28%),
+    radial-gradient(circle at 72% 28%, rgba(90, 160, 255, .22), transparent 30%),
+    radial-gradient(circle at 55% 75%, rgba(170, 110, 255, .26), transparent 34%),
+    radial-gradient(circle at 12% 82%, rgba(80, 220, 220, .12), transparent 26%);
+  animation: nebDrift 38s ease-in-out infinite alternate; }
+@keyframes nebDrift { from { transform: translate(-2%, -1%) scale(1) rotate(0deg); } to { transform: translate(2%, 2%) scale(1.12) rotate(5deg); } }
+.pfar { position: fixed; z-index: 1; pointer-events: none; border-radius: 50%; }
+.pfar.p1 { width: clamp(90px, 16vw, 190px); aspect-ratio: 1; left: 5vw; bottom: 16vh; opacity: .55;
+  background: radial-gradient(circle at 32% 28%, #ffd8f6, #b48aff 55%, #4a2a9a);
+  box-shadow: inset -14px -10px 30px rgba(20, 8, 70, .55), 0 0 50px rgba(190, 140, 255, .35); animation: pFloat 14s ease-in-out infinite; }
+.pfar.p1::after { content: ""; position: absolute; left: -32%; top: 38%; width: 164%; height: 26%; border-radius: 50%; border: 5px solid rgba(255, 224, 160, .55); transform: rotate(-18deg); }
+.pfar.p2 { width: clamp(34px, 6vw, 70px); aspect-ratio: 1; left: 14vw; top: 14vh; opacity: .5;
+  background: radial-gradient(circle at 32% 28%, #d8fff4, #6fd6d0 55%, #1f6a86); box-shadow: inset -6px -5px 12px rgba(5, 30, 60, .5), 0 0 24px rgba(120, 230, 220, .35); animation: pFloat 10s ease-in-out -4s infinite; }
+@keyframes pFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.shoot { position: fixed; z-index: 1; pointer-events: none; width: 130px; height: 2px; opacity: 0; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff 70%, #fff); filter: drop-shadow(0 0 6px #fff); transform: rotate(-28deg); animation: shoot 11s linear infinite; }
+.shoot.s1 { top: 12%; left: 62%; animation-delay: 2s; } .shoot.s2 { top: 30%; left: 85%; animation-delay: 6.5s; animation-duration: 14s; } .shoot.s3 { top: 6%; left: 35%; animation-delay: 9s; animation-duration: 16s; }
+@keyframes shoot { 0% { opacity: 0; transform: translate(0, 0) rotate(-28deg); } 2% { opacity: 1; } 8% { opacity: 0; transform: translate(-340px, 180px) rotate(-28deg); } 100% { opacity: 0; transform: translate(-340px, 180px) rotate(-28deg); } }
+/* snow becomes golden star dust */
+.flake { fill: #ffe9b0; filter: drop-shadow(0 0 3px #ffd0f0); }
+@media (prefers-reduced-motion: reduce) { .nebula, .pfar, .shoot { animation: none !important; } .shoot { display: none; } }
